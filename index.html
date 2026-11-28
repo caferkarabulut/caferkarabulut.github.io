@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafer Karabulut</title>
+<meta name="description" content="Cafer Karabulut — ürün odaklı yazılım geliştirici. Bite Routine ve KelimeKutum uygulamaları.">
+<link rel="icon" href="img/br-ikon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sade, sıcak, uygulama mağazası sayfası gibi
+   IDEA   her proje bir uygulama tanıtım sayfası: problem, çözüm, ekranlarla özellikler
+   PICTURE girişte iki uygulamanın kartı, kendi renklerinde, birer ekranla
+   COLOUR beyaz / gece kömürü; Bite Routine adaçayı #9DB39A, KelimeKutum kahve #5A3E2B + bal #E8C766
+   TYPE   Nunito 800-900 başlık + Nunito Sans metin
+   LAYOUT başlık üstte, iki kart altında yan yana; projeler tam genişlik bant; telefonda tek sütun */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121210);--ink:light-dark(#1f1f1c,#f1eee6);--soft:light-dark(#5d5b55,#b5b1a7);--line:light-dark(#e8e4da,#2c2b27);--card:light-dark(#f6f4ee,#1b1a17);--honey:#e8c766;--sage:#9db39a;--coal:#1f1f1c;--brown:#5a3e2b;--brown-2:#6b4c37;--cream:#fbf6ec}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px);font-weight:900}
+h2{font-size:clamp(32px,4vw,46px);font-weight:900}
+h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{font:900 18px Nunito,sans-serif;text-decoration:none}
+.links{display:flex;gap:4px 20px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;color:var(--soft);padding:6px 0}
+.links a:hover{color:var(--ink)}
+/* hero */
+.top{display:flex;align-items:center;gap:clamp(18px,3vw,32px)}
+.me{width:clamp(84px,9vw,120px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 22%;border:4px solid var(--honey);flex:none}
+.sub{font:800 clamp(19px,2vw,23px)/1.3 Nunito,sans-serif;margin-top:8px}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft);max-width:58ch;margin:20px 0 24px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(36px,5vw,56px)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:16px;align-items:end;border-radius:28px;padding:clamp(20px,3vw,32px) clamp(20px,3vw,32px) 0;text-decoration:none;overflow:hidden;min-height:340px}
+.app.g{background:var(--sage);color:var(--coal)}
+.app.b{background:var(--brown);color:var(--cream)}
+.app .txt{align-self:start}
+.app .ic{width:64px;height:auto;aspect-ratio:1;border-radius:24%;margin-bottom:16px}
+.app h3{font-size:clamp(24px,2.4vw,30px);font-weight:900}
+.app p{margin-top:8px;font-size:16px;opacity:.9}
+.app .go{display:inline-block;margin-top:16px;font-weight:800}
+.app .ph{border:6px solid var(--coal);border-bottom:0;border-radius:24px 24px 0 0;overflow:hidden;background:var(--coal)}
+.app .ph img{aspect-ratio:520/760;object-fit:cover;object-position:top;width:100%}
+.app:hover .ph{transform:translateY(-4px)}
+.app .ph{transition:transform .25s}
+/* project */
+.proj.br{background:var(--sage);color:var(--coal)}
+.proj.kk{background:var(--brown);color:var(--cream)}
+.phead{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.phead .ic{width:clamp(68px,7vw,88px);height:auto;aspect-ratio:1;border-radius:24%}
+.tag{font-size:clamp(18px,1.8vw,21px);margin-top:6px;opacity:.9}
+.ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,44px)}
+.ps div{border-radius:22px;padding:clamp(20px,3vw,32px)}
+.br .ps div{background:rgb(255 255 255/.4)}
+.kk .ps div{background:var(--brown-2)}
+.ps .sol{background:var(--coal)!important;color:#f1eee6}
+.kk .ps .sol{background:var(--honey)!important;color:var(--coal)}
+.ps h3{font-size:15px;font-weight:800;opacity:.75;margin-bottom:8px}
+.ps p{font-size:clamp(18px,1.7vw,21px);line-height:1.5}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(36px,5vw,56px)}
+.feats img{aspect-ratio:520/1125;object-fit:cover;object-position:top;width:100%;border-radius:20px}
+.feats h3{margin-top:14px}
+.feats p{font-size:15.5px;margin-top:4px;opacity:.88}
+.more{margin-top:clamp(32px,4vw,48px)}
+.more h3{margin-bottom:14px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.track img{flex:none;width:clamp(130px,13vw,160px);aspect-ratio:520/1125;object-fit:cover;object-position:top;border-radius:16px;scroll-snap-align:start}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-top:clamp(32px,4vw,48px);padding-top:24px;border-top:1px solid rgb(0 0 0/.15)}
+.kk .foot{border-color:rgb(255 255 255/.15)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgb(255 255 255/.4)}
+.kk .chips span{background:rgb(255 255 255/.1)}
+.meta{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;font-weight:700}
+.meta a{font-weight:800;white-space:nowrap}
+.role{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.role span{font-size:14.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1.5px solid rgb(251 246 236/.5)}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,40px);list-style:none;padding:0}
+.steps li{background:var(--card);border-radius:22px;padding:24px}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:900 18px Nunito,sans-serif;margin-bottom:14px}
+.steps li:nth-child(1) b{background:var(--sage);color:var(--coal)}
+.steps li:nth-child(2) b{background:var(--honey);color:var(--coal)}
+.steps li:nth-child(3) b{background:var(--brown);color:var(--cream)}
+.steps li:nth-child(4) b{background:var(--coal);color:#f1eee6;box-shadow:inset 0 0 0 2px var(--line)}
+.steps p{color:var(--soft);font-size:16px;margin-top:6px}
+.tools{margin-top:24px;color:var(--soft);font-size:16px}
+.tools b{color:var(--ink)}
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.tl{display:grid;gap:18px;margin-top:24px}
+.tl>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px}
+.tl time{font-weight:700;color:var(--soft);font-size:15px}
+.tl h3{font-size:17px}
+.tl p{font-size:15.5px;color:var(--soft);margin-top:2px}
+.card{border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:24px}
+.card p{color:var(--soft);font-size:16px;margin:6px 0 12px}
+.card a{font-weight:800}
+footer{background:var(--coal);color:#f1eee6}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+footer .btn{border-color:#f1eee6}
+footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--coal)}
+.mail{font-size:clamp(18px,2vw,22px);font-weight:700;margin-top:10px}
+.fine{font-size:14px;opacity:.65;margin-top:32px}
+@media(max-width:900px){.feats,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.apps{grid-template-columns:minmax(0,1fr)}.app{min-height:300px}}
+@media(max-width:600px){.ps,.two{grid-template-columns:minmax(0,1fr)}.top{align-items:flex-start}.feats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.feats>div{flex:none;width:72%;scroll-snap-align:start}.steps{grid-template-columns:minmax(0,1fr)}.tl>div{grid-template-columns:minmax(0,1fr);gap:0}.app{grid-template-columns:minmax(0,1fr) minmax(0,.75fr);min-height:0}.app p{display:none}.links{gap:2px 14px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.app .ph{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#ust">Cafer Karabulut</a>
+    <div class="links">
+      <a href="#bite-routine">Bite Routine</a>
+      <a href="#kelimekutum">KelimeKutum</a>
+      <a href="#calisma">Nasıl çalışırım</a>
+      <a href="#hakkimda">Hakkımda</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band" id="ust">
+  <div class="wrap">
+    <div class="top">
+      <img class="me" src="img/cafer.webp" alt="Cafer Karabulut'un portresi" width="306" height="368">
+      <div>
+        <h1>Cafer Karabulut</h1>
+        <p class="sub">Ürün odaklı yazılım geliştirici</p>
+      </div>
+    </div>
+    <p class="lead">Mobil ve web için, gerçek bir problemi çözen uygulamalar tasarlayıp geliştiriyorum. Şu anda iki uygulama üzerinde çalışıyorum.</p>
+    <div class="btns">
+      <a class="btn main" href="mailto:caferkarabulut03@gmail.com">İletişime geç</a>
+      <a class="btn" href="https://github.com/caferkarabulut">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/cafer-karabulut-77a429290/">LinkedIn</a>
+      <a class="btn" href="cv.pdf">CV</a>
+    </div>
+
+    <div class="apps">
+      <a class="app g" href="#bite-routine">
+        <div class="txt">
+          <img class="ic" src="img/br-ikon.webp" alt="" width="256" height="256">
+          <h3>Bite Routine</h3>
+          <p>Türk mutfağına göre hazırlanmış, hesapsız ve reklamsız kalori günlüğü.</p>
+          <span class="go">Uygulamayı tanı →</span>
+        </div>
+        <div class="ph"><img src="img/br-tanitim.webp" alt="Bite Routine ilk açılış ekranı"></div>
+      </a>
+      <a class="app b" href="#kelimekutum">
+        <div class="txt">
+          <img class="ic" src="img/kk-ikon.webp" alt="" width="256" height="256">
+          <h3>KelimeKutum</h3>
+          <p>Kendi kelime kutunu oluştur, her gün birkaç dakikada kalıcı olarak öğren.</p>
+          <span class="go">Uygulamayı tanı →</span>
+        </div>
+        <div class="ph"><img src="img/kk-ana.webp" alt="KelimeKutum ana sayfa ekranı"></div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="band proj br" id="bite-routine">
+  <div class="wrap">
+    <div class="phead">
+      <img class="ic" src="img/br-ikon.webp" alt="Bite Routine ikonu" width="256" height="256">
+      <div>
+        <h2>Bite Routine</h2>
+        <p class="tag">Türk mutfağına özel kalori ve öğün takibi · iOS ve Android</p>
+      </div>
+    </div>
+
+    <div class="ps">
+      <div>
+        <h3>Problem</h3>
+        <p>Popüler kalori uygulamaları Batı mutfağına göre hazırlanmış. Mercimek çorbası ya da lahmacun aradığında ya sonuç çıkmıyor ya da kaynağı belirsiz değerler çıkıyor. Üstelik çoğu hesap açtırıyor ve reklam gösteriyor.</p>
+      </div>
+      <div class="sol">
+        <h3>Çözüm</h3>
+        <p>Bite Routine'de Türk yemekleri kepçe, kase ve dilim gibi ev ölçüleriyle kaydediliyor. Değerler USDA verisine dayanarak hesaplanıyor. Hesap ve reklam yok, bütün veriler telefonda kalıyor.</p>
+      </div>
+    </div>
+
+    <div class="feats">
+      <div><img src="img/br-bugun.webp" alt="Bugün ekranı" loading="lazy"><h3>Gün tek bakışta</h3><p>Kalori, protein, karbonhidrat, yağ ve su takibi tek ekranda.</p></div>
+      <div><img src="img/br-katalog.webp" alt="Katalog ekranı" loading="lazy"><h3>Türk mutfağı kataloğu</h3><p>100 yemek, 80 temel gıda, 2.455 paketli ürün. Türkçe karakter yazmadan da arama.</p></div>
+      <div><img src="img/br-porsiyon.webp" alt="Porsiyon seçimi ekranı" loading="lazy"><h3>Porsiyonu sen seç</h3><p>Gram, kepçe, kase ya da dilim; değer anında hesaplanıyor.</p></div>
+      <div><img src="img/br-gizlilik.webp" alt="Gizlilik tanıtım ekranı" loading="lazy"><h3>Veriler sende</h3><p>Sunucu, hesap ve reklam yok. Yedekle, istediğin zaman geri yükle.</p></div>
+    </div>
+
+    <div class="foot">
+      <div class="chips"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>SQLite</span><span>Jest</span><span>GitHub Actions</span></div>
+      <div class="meta"><span>Mağaza yayınına hazırlanıyor</span><a href="https://caferkarabulut.github.io/bite-routine-site/">Destek sitesi →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band proj kk" id="kelimekutum">
+  <div class="wrap">
+    <div class="phead">
+      <img class="ic" src="img/kk-ikon.webp" alt="KelimeKutum ikonu" width="256" height="256">
+      <div>
+        <h2>KelimeKutum</h2>
+        <p class="tag">Aralıklı tekrar ve oyunlaştırmayla İngilizce kelime öğrenme</p>
+      </div>
+    </div>
+    <div class="role"><span>Kurucu</span><span>Ürün ve arayüz tasarımı</span><span>2 kişilik ekiple birlikte geliştiriyoruz</span></div>
+
+    <div class="ps">
+      <div>
+        <h3>Problem</h3>
+        <p>Kelime uygulamalarının çoğu herkese aynı listeyi ezberletiyor. Öğrenilen kelime birkaç gün içinde unutuluyor, motivasyon da ilk haftalarda düşüyor.</p>
+      </div>
+      <div class="sol">
+        <h3>Çözüm</h3>
+        <p>KelimeKutum'da herkes kendi kelime kutusunu oluşturuyor. Aralıklı tekrar her kelimeyi tam unutmak üzereyken karşına çıkarıyor; seri ve haftalık ligler her gün geri gelmeyi kolaylaştırıyor.</p>
+      </div>
+    </div>
+
+    <div class="feats">
+      <div><img src="img/kk-toplu.webp" alt="Toplu kelime ekleme ekranı" loading="lazy"><h3>Kendi kutun</h3><p>Kelimeni ekle ya da hazır setlerden tek dokunuşla al; listeyi toplu yapıştır.</p></div>
+      <div><img src="img/kk-ana.webp" alt="Ana sayfa, günün seansı" loading="lazy"><h3>Akıllı tekrar</h3><p>Leitner yöntemiyle 1 günden 30 güne uzayan tekrarlar.</p></div>
+      <div><img src="img/kk-neredeyse.webp" alt="Yazılı test, neredeyse doğru" loading="lazy"><h3>Esnek çalışma</h3><p>Yazılı test, çoktan seçmeli, flash kart. Küçük yazım hatasında "neredeyse doğru".</p></div>
+      <div><img src="img/kk-lig.webp" alt="Haftalık lig sonucu" loading="lazy"><h3>Motivasyon</h3><p>Günlük seri, seri dondurma, haftalık ligler ve başarımlar.</p></div>
+    </div>
+
+    <div class="more">
+      <h3>Diğer ekranlardan</h3>
+      <div class="track" tabindex="0" aria-label="KelimeKutum ekranları">
+        <img src="img/kk-widget.webp" alt="iOS widget'ları" loading="lazy">
+        <img src="img/kk-seri.webp" alt="Seri ve seri dondurma" loading="lazy">
+        <img src="img/kk-flash.webp" alt="Flash kart" loading="lazy">
+        <img src="img/kk-siralama.webp" alt="Haftalık sıralama" loading="lazy">
+        <img src="img/kk-kelimelerim-koyu.webp" alt="Kelimelerim, koyu tema" loading="lazy">
+        <img src="img/kk-istatistik.webp" alt="İstatistikler" loading="lazy">
+        <img src="img/kk-bos.webp" alt="Boş kutu durumu" loading="lazy">
+        <img src="img/kk-giris.webp" alt="Giriş seçenekleri" loading="lazy">
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="chips"><span>React Native</span><span>Expo</span><span>Next.js</span><span>.NET</span><span>PostgreSQL</span><span>Mikroservis</span></div>
+      <div class="meta"><span>Aktif geliştirme · Mağaza yayınına hazırlanıyor</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calisma">
+  <div class="wrap">
+    <h2>Nasıl çalışırım</h2>
+    <ol class="steps">
+      <li><b>1</b><h3>Araştır</h3><p>Problemi ve rakipleri incelerim; neyin olması, neyin olmaması gerektiğini çıkarırım.</p></li>
+      <li><b>2</b><h3>Tasarla</h3><p>Koda geçmeden bütün akışları ve ekranları tasarlarım, boş ve hata durumları dahil.</p></li>
+      <li><b>3</b><h3>Geliştir</h3><p>Küçük, çalışır adımlarla ilerlerim. Her değişiklik pull request ve otomatik testlerden geçer; kararları yazılı tutarım.</p></li>
+      <li><b>4</b><h3>Test et, yayınla</h3><p>Birim testleri ve gerçek cihazda uçtan uca akışlar, ardından kapalı test ve mağaza yayını.</p></li>
+    </ol>
+    <p class="tools"><b>Araçlar:</b> React Native, TypeScript, Next.js, Node.js, .NET, PostgreSQL, SQLite, Git, GitHub Actions, Claude Code</p>
+  </div>
+</section>
+
+<section class="band" id="hakkimda" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2>Hakkımda</h2>
+      <div class="tl">
+        <div><time>2021 – 2026</time><div><h3>Bilgisayar Mühendisliği · Mersin Üniversitesi</h3><p>Bitirme projemde KelimeKutum ve Bite Routine'in ilk sürümlerini geliştirdim.</p></div></div>
+        <div><time>Tem – Eyl 2025</time><div><h3>BT Stajyeri · AKKİM Kimya</h3><p>Kurumsal iş akışı sistemi (eBA), talep-onay süreçleri ve son kullanıcı desteği.</p></div></div>
+        <div><time>Ağu – Eyl 2024</time><div><h3>Finans 101 Staj Programı · QNB Finansbank</h3><p>Bankacılık operasyonları ve müşteri süreçleri.</p></div></div>
+      </div>
+    </div>
+    <div>
+      <h2>Diğer projeler</h2>
+      <div class="card">
+        <h3>Karakolik · Web uygulaması</h3>
+        <p>Canlı maç skorları ve favori takım takibi. Node.js, Express.js, MSSQL, JWT ile kullanıcı doğrulama.</p>
+        <a href="https://github.com/caferkarabulut/Karakolik">GitHub →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="iletisim">
+  <div class="wrap">
+    <div>
+      <h2 style="color:#f1eee6">Birlikte çalışalım</h2>
+      <p class="mail">caferkarabulut03@gmail.com</p>
+      <p style="opacity:.8;margin-top:6px">Yazılım geliştirici pozisyonlarındaki fırsatlara açığım.</p>
+    </div>
+    <div class="btns">
+      <a class="btn main" href="mailto:caferkarabulut03@gmail.com">E-posta gönder</a>
+      <a class="btn" href="https://www.linkedin.com/in/cafer-karabulut-77a429290/">LinkedIn</a>
+      <a class="btn" href="https://github.com/caferkarabulut">GitHub</a>
+    </div>
+  </div>
+  <div class="wrap"><p class="fine">© 2026 Cafer Karabulut</p></div>
+</footer>
+</body>
+</html>
