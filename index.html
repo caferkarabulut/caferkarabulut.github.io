@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cafer Karabulut</title>
-<meta name="description" content="Cafer Karabulut — ürün odaklı yazılım geliştirici. Bite Routine ve KelimeKutum uygulamaları.">
-<link rel="icon" href="img/br-ikon.webp">
+<meta name="description" content="Cafer Karabulut — ürün odaklı yazılım geliştirici. KelimeKutum ve Bite Routine uygulamaları.">
+<link rel="icon" href="img/kk-ikon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
@@ -46,8 +46,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
 .btn.main{background:var(--ink);color:var(--bg)}
-.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(36px,5vw,56px)}
-.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:16px;align-items:end;border-radius:28px;padding:clamp(20px,3vw,32px) clamp(20px,3vw,32px) 0;text-decoration:none;overflow:hidden;min-height:340px}
+.apps{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,2vw,24px);margin-top:clamp(36px,5vw,56px)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:16px;align-items:end;border-radius:28px;padding:clamp(20px,3vw,32px) clamp(20px,3vw,32px) 0;text-decoration:none;overflow:hidden;min-height:340px}
 .app.g{background:var(--sage);color:var(--coal)}
 .app.b{background:var(--brown);color:var(--cream)}
 .app .txt{align-self:start}
@@ -128,8 +128,8 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
   <div class="wrap">
     <a class="brand" href="#ust">Cafer Karabulut</a>
     <div class="links">
-      <a href="#bite-routine">Bite Routine</a>
       <a href="#kelimekutum">KelimeKutum</a>
+      <a href="#bite-routine">Bite Routine</a>
       <a href="#calisma">Nasıl çalışırım</a>
       <a href="#hakkimda">Hakkımda</a>
     </div>
@@ -145,71 +145,15 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
         <p class="sub">Ürün odaklı yazılım geliştirici</p>
       </div>
     </div>
-    <p class="lead">Mobil ve web için, gerçek bir problemi çözen uygulamalar tasarlayıp geliştiriyorum. Şu anda iki uygulama üzerinde çalışıyorum.</p>
+    <p class="lead">Mobil ve web için, gerçek bir problemi çözen uygulamalar tasarlayıp geliştiriyorum. Şu anda KelimeKutum üzerinde çalışıyorum.</p>
     <div class="btns">
       <a class="btn main" href="mailto:caferkarabulut03@gmail.com">İletişime geç</a>
       <a class="btn" href="https://github.com/caferkarabulut">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/cafer-karabulut-77a429290/">LinkedIn</a>
       <a class="btn" href="cv.pdf">CV</a>
     </div>
-
-    <div class="apps">
-      <a class="app g" href="#bite-routine">
-        <div class="txt">
-          <img class="ic" src="img/br-ikon.webp" alt="" width="256" height="256">
-          <h3>Bite Routine</h3>
-          <p>Türk mutfağına göre hazırlanmış, hesapsız ve reklamsız kalori günlüğü.</p>
-          <span class="go">Uygulamayı tanı →</span>
-        </div>
-        <div class="ph"><img src="img/br-tanitim.webp" alt="Bite Routine ilk açılış ekranı"></div>
-      </a>
-      <a class="app b" href="#kelimekutum">
-        <div class="txt">
-          <img class="ic" src="img/kk-ikon.webp" alt="" width="256" height="256">
-          <h3>KelimeKutum</h3>
-          <p>Kendi kelime kutunu oluştur, her gün birkaç dakikada kalıcı olarak öğren.</p>
-          <span class="go">Uygulamayı tanı →</span>
-        </div>
-        <div class="ph"><img src="img/kk-ana.webp" alt="KelimeKutum ana sayfa ekranı"></div>
-      </a>
-    </div>
   </div>
 </header>
-
-<section class="band proj br" id="bite-routine">
-  <div class="wrap">
-    <div class="phead">
-      <img class="ic" src="img/br-ikon.webp" alt="Bite Routine ikonu" width="256" height="256">
-      <div>
-        <h2>Bite Routine</h2>
-        <p class="tag">Türk mutfağına özel kalori ve öğün takibi · iOS ve Android</p>
-      </div>
-    </div>
-
-    <div class="ps">
-      <div>
-        <h3>Problem</h3>
-        <p>Popüler kalori uygulamaları Batı mutfağına göre hazırlanmış. Mercimek çorbası ya da lahmacun aradığında ya sonuç çıkmıyor ya da kaynağı belirsiz değerler çıkıyor. Üstelik çoğu hesap açtırıyor ve reklam gösteriyor.</p>
-      </div>
-      <div class="sol">
-        <h3>Çözüm</h3>
-        <p>Bite Routine'de Türk yemekleri kepçe, kase ve dilim gibi ev ölçüleriyle kaydediliyor. Değerler USDA verisine dayanarak hesaplanıyor. Hesap ve reklam yok, bütün veriler telefonda kalıyor.</p>
-      </div>
-    </div>
-
-    <div class="feats">
-      <div><img src="img/br-bugun.webp" alt="Bugün ekranı" loading="lazy"><h3>Gün tek bakışta</h3><p>Kalori, protein, karbonhidrat, yağ ve su takibi tek ekranda.</p></div>
-      <div><img src="img/br-katalog.webp" alt="Katalog ekranı" loading="lazy"><h3>Türk mutfağı kataloğu</h3><p>100 yemek, 80 temel gıda, 2.455 paketli ürün. Türkçe karakter yazmadan da arama.</p></div>
-      <div><img src="img/br-porsiyon.webp" alt="Porsiyon seçimi ekranı" loading="lazy"><h3>Porsiyonu sen seç</h3><p>Gram, kepçe, kase ya da dilim; değer anında hesaplanıyor.</p></div>
-      <div><img src="img/br-gizlilik.webp" alt="Gizlilik tanıtım ekranı" loading="lazy"><h3>Veriler sende</h3><p>Sunucu, hesap ve reklam yok. Yedekle, istediğin zaman geri yükle.</p></div>
-    </div>
-
-    <div class="foot">
-      <div class="chips"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>SQLite</span><span>Jest</span><span>GitHub Actions</span></div>
-      <div class="meta"><span>Mağaza yayınına hazırlanıyor</span><a href="https://caferkarabulut.github.io/bite-routine-site/">Destek sitesi →</a></div>
-    </div>
-  </div>
-</section>
 
 <section class="band proj kk" id="kelimekutum">
   <div class="wrap">
@@ -256,7 +200,42 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
 
     <div class="foot">
       <div class="chips"><span>React Native</span><span>Expo</span><span>Next.js</span><span>.NET</span><span>PostgreSQL</span><span>Mikroservis</span></div>
-      <div class="meta"><span>Aktif geliştirme · Mağaza yayınına hazırlanıyor</span></div>
+      <div class="meta"><span>Mağazalarda yakında</span><a href="https://kelimekutum.com">kelimekutum.com →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band proj br" id="bite-routine">
+  <div class="wrap">
+    <div class="phead">
+      <img class="ic" src="img/br-ikon.webp" alt="Bite Routine ikonu" width="256" height="256">
+      <div>
+        <h2>Bite Routine</h2>
+        <p class="tag">Türk mutfağına özel kalori ve öğün takibi · iOS ve Android</p>
+      </div>
+    </div>
+
+    <div class="ps">
+      <div>
+        <h3>Problem</h3>
+        <p>Popüler kalori uygulamaları Batı mutfağına göre hazırlanmış. Mercimek çorbası ya da lahmacun aradığında ya sonuç çıkmıyor ya da kaynağı belirsiz değerler çıkıyor. Üstelik çoğu hesap açtırıyor ve reklam gösteriyor.</p>
+      </div>
+      <div class="sol">
+        <h3>Çözüm</h3>
+        <p>Bite Routine'de Türk yemekleri kepçe, kase ve dilim gibi ev ölçüleriyle kaydediliyor. Değerler USDA verisine dayanarak hesaplanıyor. Hesap ve reklam yok, bütün veriler telefonda kalıyor.</p>
+      </div>
+    </div>
+
+    <div class="feats">
+      <div><img src="img/br-bugun.webp" alt="Bugün ekranı" loading="lazy"><h3>Gün tek bakışta</h3><p>Kalori, protein, karbonhidrat, yağ ve su takibi tek ekranda.</p></div>
+      <div><img src="img/br-katalog.webp" alt="Katalog ekranı" loading="lazy"><h3>Türk mutfağı kataloğu</h3><p>100 yemek, 80 temel gıda, 2.455 paketli ürün. Türkçe karakter yazmadan da arama.</p></div>
+      <div><img src="img/br-porsiyon.webp" alt="Porsiyon seçimi ekranı" loading="lazy"><h3>Porsiyonu sen seç</h3><p>Gram, kepçe, kase ya da dilim; değer anında hesaplanıyor.</p></div>
+      <div><img src="img/br-gizlilik.webp" alt="Gizlilik tanıtım ekranı" loading="lazy"><h3>Veriler sende</h3><p>Sunucu, hesap ve reklam yok. Yedekle, istediğin zaman geri yükle.</p></div>
+    </div>
+
+    <div class="foot">
+      <div class="chips"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>SQLite</span><span>Jest</span><span>GitHub Actions</span></div>
+      <div class="meta"><a href="https://caferkarabulut.github.io/bite-routine-site/">Destek sitesi →</a></div>
     </div>
   </div>
 </section>
