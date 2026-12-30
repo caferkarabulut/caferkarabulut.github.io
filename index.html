@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cafer Karabulut</title>
-<meta name="description" content="Cafer Karabulut — ürün odaklı yazılım geliştirici. KelimeKutum ve Bite Routine uygulamaları.">
+<meta name="description" content="Cafer Karabulut — ürün odaklı yazılım geliştirici. KelimeKutum, Bite Routine ve yapay zekâ destekli otomasyonlar.">
 <link rel="icon" href="img/kk-ikon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 /* VOICE  sade, sıcak, uygulama mağazası sayfası gibi
    IDEA   her proje bir uygulama tanıtım sayfası: problem, çözüm, ekranlarla özellikler
    PICTURE girişte iki uygulamanın kartı, kendi renklerinde, birer ekranla
-   COLOUR beyaz / gece kömürü; Bite Routine adaçayı #9DB39A, KelimeKutum kahve #5A3E2B + bal #E8C766
+   COLOUR beyaz / gece kömürü; Bite Routine adaçayı #9DB39A, KelimeKutum kahve #5A3E2B + bal #E8C766; otomasyonlar bal zemin
    TYPE   Nunito 800-900 başlık + Nunito Sans metin
    LAYOUT başlık üstte, iki kart altında yan yana; projeler tam genişlik bant; telefonda tek sütun */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121210);--ink:light-dark(#1f1f1c,#f1eee6);--soft:light-dark(#5d5b55,#b5b1a7);--line:light-dark(#e8e4da,#2c2b27);--card:light-dark(#f6f4ee,#1b1a17);--honey:#e8c766;--sage:#9db39a;--coal:#1f1f1c;--brown:#5a3e2b;--brown-2:#6b4c37;--cream:#fbf6ec}
@@ -90,6 +90,33 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 
 .meta a{font-weight:800;white-space:nowrap}
 .role{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .role span{font-size:14.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1.5px solid rgb(251 246 236/.5)}
+/* automations */
+.proj.oto{background:var(--honey);color:var(--coal)}
+.auto{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(36px,5vw,60px)}
+.auto h3{font-size:clamp(24px,2.4vw,30px);font-weight:900}
+.auto .what{font-size:clamp(17px,1.5vw,19px);margin-top:10px;max-width:56ch}
+.log{list-style:none;margin:24px 0 0;padding:0}
+.log li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:16px;padding-bottom:18px;position:relative}
+.log li:last-child{padding-bottom:0}
+.log li:not(:last-child)::before{content:"";position:absolute;left:calc(3.4em + 16px);top:14px;bottom:-14px;width:2px;background:rgb(31 31 28/.3)}
+.log time{font-weight:700;font-size:15.5px;line-height:1.65;font-variant-numeric:tabular-nums}
+.log p{position:relative;padding-left:18px}
+.log p::before{content:"";position:absolute;left:-5px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--coal)}
+.log b{font-weight:800}
+.note{font-size:15px;margin-top:16px}
+.msg{margin:0}
+.msg figcaption{font-size:14.5px;margin-top:10px}
+.bubble{background:var(--coal);color:#f1eee6;border-radius:22px 22px 22px 6px;padding:20px 22px;font-size:16px;line-height:1.5}
+.bubble p+p{margin-top:12px}
+.bubble .big{font:900 34px/1.1 Nunito,sans-serif;letter-spacing:-.02em}
+.bubble .dim{color:#c9c4b8;font-size:15px}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.keys span{background:var(--coal);color:#f1eee6;text-align:center;font-size:15px;font-weight:700;padding:10px 8px;border-radius:12px}
+.safe{margin-top:clamp(40px,5vw,64px)}
+.safe>h3{font-size:clamp(24px,2.4vw,30px);font-weight:900}
+.safe dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin:20px 0 0}
+.safe dt{font:800 18px/1.3 Nunito,sans-serif}
+.safe dd{margin:6px 0 0;font-size:16px}
 /* how */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,40px);list-style:none;padding:0}
 .steps li{background:var(--card);border-radius:22px;padding:24px}
@@ -118,7 +145,8 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
 .mail{font-size:clamp(18px,2vw,22px);font-weight:700;margin-top:10px}
 .fine{font-size:14px;opacity:.65;margin-top:32px}
 @media(max-width:900px){.feats,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.apps{grid-template-columns:minmax(0,1fr)}.app{min-height:300px}}
-@media(max-width:600px){.ps,.two{grid-template-columns:minmax(0,1fr)}.top{align-items:flex-start}.feats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.feats>div{flex:none;width:72%;scroll-snap-align:start}.steps{grid-template-columns:minmax(0,1fr)}.tl>div{grid-template-columns:minmax(0,1fr);gap:0}.app{grid-template-columns:minmax(0,1fr) minmax(0,.75fr);min-height:0}.app p{display:none}.links{gap:2px 14px;font-size:15px}}
+@media(max-width:900px){.auto{grid-template-columns:minmax(0,1fr)}.msg{max-width:480px}}
+@media(max-width:600px){html{scroll-padding-top:122px}.safe dl{grid-template-columns:minmax(0,1fr)}.ps,.two{grid-template-columns:minmax(0,1fr)}.top{align-items:flex-start}.feats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.feats>div{flex:none;width:72%;scroll-snap-align:start}.steps{grid-template-columns:minmax(0,1fr)}.tl>div{grid-template-columns:minmax(0,1fr);gap:0}.app{grid-template-columns:minmax(0,1fr) minmax(0,.75fr);min-height:0}.app p{display:none}.links{gap:2px 14px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.app .ph{transition:none}}
 </style>
 </head>
@@ -129,6 +157,7 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
     <a class="brand" href="#ust">Cafer Karabulut</a>
     <div class="links">
       <a href="#kelimekutum">KelimeKutum</a>
+      <a href="#otomasyon">Otomasyonlar</a>
       <a href="#bite-routine">Bite Routine</a>
       <a href="#calisma">Nasıl çalışırım</a>
       <a href="#hakkimda">Hakkımda</a>
@@ -145,7 +174,7 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
         <p class="sub">Ürün odaklı yazılım geliştirici</p>
       </div>
     </div>
-    <p class="lead">Mobil ve web için, gerçek bir problemi çözen uygulamalar tasarlayıp geliştiriyorum. Şu anda KelimeKutum üzerinde çalışıyorum.</p>
+    <p class="lead">Gerçek bir problemi çözen mobil ve web uygulamaları, bir de tekrar eden işleri üstlenen yapay zekâ destekli otomasyonlar geliştiriyorum. Şu anda KelimeKutum üzerinde çalışıyorum.</p>
     <div class="btns">
       <a class="btn main" href="mailto:caferkarabulut03@gmail.com">İletişime geç</a>
       <a class="btn" href="https://github.com/caferkarabulut">GitHub</a>
@@ -205,6 +234,70 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
   </div>
 </section>
 
+<section class="band proj oto" id="otomasyon">
+  <div class="wrap">
+    <div class="phead">
+      <div>
+        <h2>Otomasyonlar</h2>
+        <p class="tag">Arka planda kendi çalışan, son kararı insana bırakan iki sistem</p>
+      </div>
+    </div>
+
+    <div class="auto">
+      <div>
+        <h3>İlan Radarı</h3>
+        <p class="what">Dağınık iş ilanlarını toplar, profile uymayanları eler, kalanları yapay zekâyla puanlayıp Telegram'a gönderir. 11 Kasım 2026'dan beri 9 kaynakta 18 binden fazla ilan taradı.</p>
+        <ol class="log">
+          <li><time>13.34</time><p>Tarama başladı.</p></li>
+          <li><time>13.36</time><p>Kaynaklarda <b>175 yeni ilan</b> bulundu. Kurallar 136'sını eledi.</p></li>
+          <li><time>13.38</time><p>Yapay zekâ kalan <b>39 ilanı</b> okuyup puanladı, 5'ini daha eledi.</p></li>
+          <li><time>13.38</time><p><b>34 ilan</b> puan ve gerekçesiyle telefona geldi.</p></li>
+        </ol>
+        <p class="note">30 Aralık 2026 taramasının kayıtları.</p>
+      </div>
+      <figure class="msg">
+        <div class="bubble">
+          <p><b>İlan Radarı</b><br><span class="dim">34 yeni ilan</span></p>
+          <p><b>1. Yazılım Geliştirici, 88 puan</b><br>Üretim firması, İzmir<br><span class="dim">.NET ve SQL istiyor, yeni mezuna açık</span></p>
+          <p><b>2. ERP Uygulama Uzmanı, 81 puan</b><br>Danışmanlık firması, Ankara<br><span class="dim">2 yıl deneyim yazıyor, şans var</span></p>
+        </div>
+        <div class="keys" aria-hidden="true"><span>1. Başvurdum</span><span>1. İlgilenmiyorum</span></div>
+        <figcaption>Örnek mesaj. Verilen cevaplar sonraki puanlamada örnek olarak kullanılır.</figcaption>
+      </figure>
+    </div>
+
+    <div class="auto">
+      <div>
+        <h3>Fiyat Radarı</h3>
+        <p class="what">Bir ürünün 30 mağazadaki fiyatını izler, düşüşü haber verir. Yapay zekâ fiyatı önceki günlerle karşılaştırıp yorumlar, tanınmayan satıcıyı araştırır. 26 Kasım 2026'dan beri 6.700'den fazla fiyat kaydetti.</p>
+        <p class="what">Aynı yapı rakip fiyatı, hammadde fiyatı ya da ihale takibine uyarlanabilir.</p>
+      </div>
+      <figure class="msg">
+        <div class="bubble">
+          <p><b>Fiyat düştü</b><br><span class="dim">8 Aralık 2026</span></p>
+          <p class="big">3.447 TL</p>
+          <p>Bir önceki gün 4.231 TL idi, 784 TL ucuzladı.</p>
+        </div>
+        <figcaption>Örnek mesaj, fiyatlar gerçek kayıttan.</figcaption>
+      </figure>
+    </div>
+
+    <div class="safe">
+      <h3>Bir şey ters giderse</h3>
+      <dl>
+        <div><dt>Yapay zekâya ulaşılamazsa</dt><dd>Kurallar tek başına çalışır, mesaj yine gider ve sonunda nedeni yazar.</dd></div>
+        <div><dt>Bir kaynak susarsa</dt><dd>Üç tur üst üste boş dönen kaynak için olası nedeniyle birlikte uyarı gelir.</dd></div>
+        <div><dt>Bir tarama kaçarsa</dt><dd>Bağlantı geri geldiğinde sistem kaçan taramayı kendisi başlatır.</dd></div>
+      </dl>
+    </div>
+
+    <div class="foot">
+      <div class="chips"><span>Python</span><span>SQLite</span><span>LLM</span><span>Telegram Bot API</span></div>
+      <div class="meta"><span>145 otomatik test</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="band proj br" id="bite-routine">
   <div class="wrap">
     <div class="phead">
@@ -249,7 +342,7 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
       <li><b>3</b><h3>Geliştir</h3><p>Küçük, çalışır adımlarla ilerlerim. Her değişiklik pull request ve otomatik testlerden geçer; kararları yazılı tutarım.</p></li>
       <li><b>4</b><h3>Test et, yayınla</h3><p>Birim testleri ve gerçek cihazda uçtan uca akışlar, ardından kapalı test ve mağaza yayını.</p></li>
     </ol>
-    <p class="tools"><b>Araçlar:</b> React Native, TypeScript, Next.js, Node.js, .NET, PostgreSQL, SQLite, Git, GitHub Actions, Claude Code</p>
+    <p class="tools"><b>Araçlar:</b> React Native, TypeScript, Next.js, Node.js, .NET, Python, PostgreSQL, SQLite, Git, GitHub Actions, Claude Code</p>
   </div>
 </section>
 
