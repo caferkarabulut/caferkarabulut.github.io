@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cafer Karabulut</title>
-<meta name="description" content="Cafer Karabulut — ürün odaklı yazılım geliştirici. KelimeKutum ve Bite Routine uygulamaları.">
+<meta name="description" content="Cafer Karabulut — ürün odaklı yazılım geliştirici. Sipariş ajanı, KelimeKutum ve Bite Routine.">
 <link rel="icon" href="img/kk-ikon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,6 +90,28 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 
 .meta a{font-weight:800;white-space:nowrap}
 .role{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .role span{font-size:14.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1.5px solid rgb(251 246 236/.5)}
+/* siparis ajani: the message on the left becomes the order on the right */
+.proj.sa{--ink-sa:#0f3d46;--marker:#ffe14d;background:var(--ink-sa);color:#f6faf8}
+.sa .phead{justify-content:space-between}
+.sa .btn{background:var(--marker);border-color:var(--marker);color:var(--ink-sa);min-height:54px;padding:0 28px;font-size:18px;font-weight:800}
+.sa .btn:hover{background:#fff0a0}
+.sa .ps div{background:#1b5460}
+.sa .ps .sol{background:var(--marker)!important;color:var(--ink-sa)}
+.flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(36px,5vw,56px)}
+.flow h3{margin-bottom:14px}
+.said{background:#dcefe4;color:var(--ink-sa);border-radius:22px 22px 22px 4px;padding:20px 24px;font-size:18px;line-height:1.85}
+.said mark{background:#f3eeb4;color:inherit;border-radius:3px;padding:.15em .25em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.said .ask{background:var(--marker);font-weight:700}
+.order{list-style:none;margin:0;padding:4px 24px;background:#fcfefd;color:var(--ink-sa);border-radius:4px}
+.order li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:14px 0}
+.order li+li{border-top:1px dashed #b7c9c5}
+.order small{display:block;font-size:15px;color:#48656a}
+.order .q,.order .no{border-radius:6px;padding:4px 12px;font-weight:700}
+.order .q{background:var(--ink-sa);color:#fcfefd}
+.order .no{border:2px solid #b3261e;color:#b3261e}
+.sa .foot{border-color:rgb(255 255 255/.18)}
+.sa .chips span{background:#1b5460}
+.sa .meta{font-weight:400}
 /* how */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,40px);list-style:none;padding:0}
 .steps li{background:var(--card);border-radius:22px;padding:24px}
@@ -118,7 +140,8 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
 .mail{font-size:clamp(18px,2vw,22px);font-weight:700;margin-top:10px}
 .fine{font-size:14px;opacity:.65;margin-top:32px}
 @media(max-width:900px){.feats,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.apps{grid-template-columns:minmax(0,1fr)}.app{min-height:300px}}
-@media(max-width:600px){.ps,.two{grid-template-columns:minmax(0,1fr)}.top{align-items:flex-start}.feats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.feats>div{flex:none;width:72%;scroll-snap-align:start}.steps{grid-template-columns:minmax(0,1fr)}.tl>div{grid-template-columns:minmax(0,1fr);gap:0}.app{grid-template-columns:minmax(0,1fr) minmax(0,.75fr);min-height:0}.app p{display:none}.links{gap:2px 14px;font-size:15px}}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){html{scroll-padding-top:104px}.ps,.two{grid-template-columns:minmax(0,1fr)}.top{align-items:flex-start}.feats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.feats>div{flex:none;width:72%;scroll-snap-align:start}.steps{grid-template-columns:minmax(0,1fr)}.tl>div{grid-template-columns:minmax(0,1fr);gap:0}.app{grid-template-columns:minmax(0,1fr) minmax(0,.75fr);min-height:0}.app p{display:none}.links{gap:2px 14px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.app .ph{transition:none}}
 </style>
 </head>
@@ -128,6 +151,7 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
   <div class="wrap">
     <a class="brand" href="#ust">Cafer Karabulut</a>
     <div class="links">
+      <a href="#siparis-ajani">Sipariş ajanı</a>
       <a href="#kelimekutum">KelimeKutum</a>
       <a href="#bite-routine">Bite Routine</a>
       <a href="#calisma">Nasıl çalışırım</a>
@@ -154,6 +178,51 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
     </div>
   </div>
 </header>
+
+<section class="band proj sa" id="siparis-ajani">
+  <div class="wrap">
+    <div class="phead">
+      <div>
+        <h2>Sipariş ajanı</h2>
+        <p class="tag">Dağınık sipariş mesajını kontrol edilmiş ERP taslağına çevirir</p>
+      </div>
+      <a class="btn" href="siparis-ajani/">Örneği dene</a>
+    </div>
+
+    <div class="ps">
+      <div>
+        <h3>Problem</h3>
+        <p>Toptancıya sipariş WhatsApp'tan, e-postayla ya da telefonla gelir: eksik, yazım hatalı, bazen çelişkili. Biri her mesajı okuyup ürünü, stoğu ve fiyatı tek tek kontrol ederek sisteme girer.</p>
+      </div>
+      <div class="sol">
+        <h3>Çözüm</h3>
+        <p>Yapay zekâ mesajdaki ürünleri çıkarır. Fiyat, stok ve raf ömrünü düz kod kontrol eder. Emin olunmayan her şey sorulur, siparişi insan onaylar.</p>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div>
+        <h3>Müşteri böyle yazar</h3>
+        <p class="said">Merhaba, yarına <mark>5 koli baldo pirinç 1 kg</mark>, <mark>3 koli taze kaşar 500 gr</mark>, <mark class="ask">biraz da çay</mark> gönderin. <mark class="ask">Ayçiçek yağından 2 koli 5 litrelik</mark> olsun. Haa bir de <mark>4 koli maden suyu</mark></p>
+      </div>
+      <div>
+        <h3>Bu taslak çıkar</h3>
+        <ul class="order">
+          <li><span><b>Baldo Pirinç 1 kg</b><small>5 koli, 60 adet</small></span><b>5.586,00 TL</b></li>
+          <li><span><b>Taze Kaşar 500 g</b><small>3 koli, 36 adet</small></span><b>7.660,80 TL</b></li>
+          <li><span><b>Siyah çay</b><small>Boyu ve miktarı yazmıyor</small></span><span class="q">Sorar: Hangi çay, ne kadar?</span></li>
+          <li><span><b>Ayçiçek Yağı 5 L</b><small>2 koli, 8 adet</small></span><span class="no">Stokta yok, yerine 1 L ya da 18 L önerir</span></li>
+          <li><span><b>Sade Maden Suyu 200 ml</b><small>4 koli, 96 adet. Sade olduğunu eski siparişten bulur</small></span><b>1.003,20 TL</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Next.js</span><span>Yerel yapay zekâ modeli</span></div>
+      <p class="meta">Örnek, kayıtlı yapay zekâ cevaplarıyla çalışır. Firma, ürün ve fiyatlar uydurmadır.</p>
+    </div>
+  </div>
+</section>
 
 <section class="band proj kk" id="kelimekutum">
   <div class="wrap">
