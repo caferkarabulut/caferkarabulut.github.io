@@ -1,0 +1,7 @@
+:HL["/siparis-ajani/_next/static/chunks/1blppf01dkz-3.css","style"]
+:HL["/siparis-ajani/_next/static/media/7a79a8532ddacb0c-s.p.1shg3f9j2jih-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/siparis-ajani/_next/static/media/ded494f396ddea9f-s.p.3j3x29wbycqkn.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"id","t":"d","k":"49","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"taslak","h":96,"c":"$Q2"}]]
+0:{"b":"KTmfPyprwyw82Ke4GNelA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

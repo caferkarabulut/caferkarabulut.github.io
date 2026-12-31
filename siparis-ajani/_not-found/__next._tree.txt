@@ -1,4 +1,4 @@
-:HL["/siparis-ajani/_next/static/chunks/1jo41v239zaa5.css","style"]
+:HL["/siparis-ajani/_next/static/chunks/1blppf01dkz-3.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"8kxykfesfTHq-SNFhVy9_","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"KTmfPyprwyw82Ke4GNelA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
