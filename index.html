@@ -91,26 +91,26 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 
 .role{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .role span{font-size:14.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1.5px solid rgb(251 246 236/.5)}
 /* siparis ajani: the message on the left becomes the order on the right */
-.proj.sa{--ink-sa:#0f3d46;--marker:#ffe14d;background:var(--ink-sa);color:#f6faf8}
+.proj.sa{--ink-sa:#3a2143;--marker:#ffe14d;background:var(--ink-sa);color:#fbf8fc}
 .sa .phead{justify-content:space-between}
 .sa .btn{background:var(--marker);border-color:var(--marker);color:var(--ink-sa);min-height:54px;padding:0 28px;font-size:18px;font-weight:800}
 .sa .btn:hover{background:#fff0a0}
-.sa .ps div{background:#1b5460}
+.sa .ps div{background:#553561}
 .sa .ps .sol{background:var(--marker)!important;color:var(--ink-sa)}
 .flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(36px,5vw,56px)}
 .flow h3{margin-bottom:14px}
-.said{background:#dcefe4;color:var(--ink-sa);border-radius:22px 22px 22px 4px;padding:20px 24px;font-size:18px;line-height:1.85}
+.said{background:#ece1f1;color:var(--ink-sa);border-radius:22px 22px 22px 4px;padding:20px 24px;font-size:18px;line-height:1.85}
 .said mark{background:#f3eeb4;color:inherit;border-radius:3px;padding:.15em .25em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .said .ask{background:var(--marker);font-weight:700}
-.order{list-style:none;margin:0;padding:4px 24px;background:#fcfefd;color:var(--ink-sa);border-radius:4px}
+.order{list-style:none;margin:0;padding:4px 24px;background:#fefdfe;color:var(--ink-sa);border-radius:4px}
 .order li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:14px 0}
-.order li+li{border-top:1px dashed #b7c9c5}
-.order small{display:block;font-size:15px;color:#48656a}
+.order li+li{border-top:1px dashed #cdbfd1}
+.order small{display:block;font-size:15px;color:#67546c}
 .order .q,.order .no{border-radius:6px;padding:4px 12px;font-weight:700}
-.order .q{background:var(--ink-sa);color:#fcfefd}
+.order .q{background:var(--ink-sa);color:#fefdfe}
 .order .no{border:2px solid #b3261e;color:#b3261e}
 .sa .foot{border-color:rgb(255 255 255/.18)}
-.sa .chips span{background:#1b5460}
+.sa .chips span{background:#553561}
 .sa .meta{font-weight:400}
 /* how */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vw,40px);list-style:none;padding:0}
@@ -184,7 +184,7 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
     <div class="phead">
       <div>
         <h2>Sipariş ajanı</h2>
-        <p class="tag">Dağınık sipariş mesajını kontrol edilmiş ERP taslağına çevirir</p>
+        <p class="tag">Dağınık mesajı, Excel'i ya da PDF'i kontrol edilmiş ERP taslağına çevirir</p>
       </div>
       <a class="btn" href="siparis-ajani/">Örneği dene</a>
     </div>
@@ -192,11 +192,11 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
     <div class="ps">
       <div>
         <h3>Problem</h3>
-        <p>Toptancıya sipariş WhatsApp'tan, e-postayla ya da telefonla gelir: eksik, yazım hatalı, bazen çelişkili. Biri her mesajı okuyup ürünü, stoğu ve fiyatı tek tek kontrol ederek sisteme girer.</p>
+        <p>Toptancıya sipariş WhatsApp'tan, e-postayla, Excel ya da PDF listesiyle gelir: eksik, yazım hatalı, bazen çelişkili. Biri her siparişi okuyup ürünü, stoğu ve fiyatı tek tek kontrol ederek sisteme girer.</p>
       </div>
       <div class="sol">
         <h3>Çözüm</h3>
-        <p>Yapay zekâ mesajdaki ürünleri çıkarır. Fiyat, stok ve raf ömrünü düz kod kontrol eder. Emin olunmayan her şey sorulur, siparişi insan onaylar.</p>
+        <p>Yapay zekâ mesajdaki ürünleri çıkarır, Excel ve PDF tablosunu düz kod okur. Fiyat, stok ve raf ömrü kodla kontrol edilir. Emin olunmayan her şey sorulur, siparişi insan onaylar.</p>
       </div>
     </div>
 
@@ -219,7 +219,7 @@ footer .btn.main{background:var(--honey);border-color:var(--honey);color:var(--c
 
     <div class="foot">
       <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Next.js</span><span>Yerel yapay zekâ modeli</span></div>
-      <p class="meta">Örnek, kayıtlı yapay zekâ cevaplarıyla çalışır. Firma, ürün ve fiyatlar uydurmadır.</p>
+      <p class="meta">Örnekte 40 müşteriden birini seçip siparişini işleyebilirsin. Yapay zekâ cevapları kayıtlıdır; firma, ürün ve fiyatlar uydurmadır.</p>
     </div>
   </div>
 </section>
